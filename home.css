@@ -1,0 +1,107 @@
+#p-1{
+    text-align: right;
+    padding:20px;
+    text-shadow: 0px 2px 1px black;
+}
+#p-2{
+    text-align: right;
+
+}
+/* 1. The Wrapper: Holds the Left and Right sides together */
+.content-wrapper {
+    display: flex;           /* Puts the text and images side-by-side */
+    justify-content: space-between; /* Pushes them to opposite edges */
+    align-items: flex-start; /* Aligns them to the top */
+    padding: 50px;           /* Adds breathing room around the edges */
+}
+
+/* 2. The Left Side (Text) */
+.text-section {
+    width: 60%;              /* Takes up 60% of the screen width */
+    color: white;            /* Makes text readable on pink background */
+    font-family: sans-serif;
+}
+
+.text-section h1 {
+    font-size: 3rem;         /* Big headline size */
+    margin-bottom: 20px;
+}
+
+/* 3. The Right Side (Images) */
+.gallery-section {
+    width: 35%;              /* Takes up the remaining space on the right */
+    display: flex;
+    flex-direction: column;  
+    gap: 20px;              
+    align-items: flex-end;   
+}
+.manga-card {
+    width: 200px;            
+    border-radius: 20px;
+    filter: drop-shadow(0px 10px 20px rgba(0,0,0,0.3));
+    background: white;
+    padding: 10px;
+}
+#heading-1{
+    padding: 2rem;
+    letter-spacing: 2px;
+}
+#heading-2{
+    padding: 2rem;
+    letter-spacing: 2px;
+}
+#heading-3{
+    padding: 2rem;
+    letter-spacing: 2px;
+}
+.img-container {
+  width: auto; /* Or whatever size your image is */
+  height:auto ;
+  overflow: hidden; /* This keeps the zoom inside the box */
+  border-radius: 8px; /* Optional: adds nice rounded corners */
+}
+.manga-card img {
+  transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+  cursor: pointer;
+  display: block;
+  will-change: transform; /* Optimizes for smoothness */
+}
+/* This makes the image grow when you hover over the container */
+
+.img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit:cover;
+    border-radius: 10px; /* Slightly smaller radius for the internal image */
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.img-container:hover img {
+    transform: scale(1.1);
+}
+/* 1. Define the movement */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); } /* Moves up */
+    100% { transform: translateY(0px); }
+}
+
+/* 2. Apply it to your button class */
+.read-button {
+    display: inline-block;
+    padding: 10px 25px;
+    background-color: black;
+    border-radius: 50px;
+    /* This makes it loop forever smoothly */
+    animation: float 3s ease-in-out infinite; 
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+}
+.top-view-btn {
+    transition: transform 0.3s ease;
+}
+
+.top-view-btn:hover {
+    /* Moves the button up slightly and makes it grow */
+    transform: translateY(-5px) scale(1.05);
+    color: #fff; /* Optional: change text color to white on hover */
+}
